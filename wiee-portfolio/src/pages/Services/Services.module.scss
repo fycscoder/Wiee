@@ -1,0 +1,36 @@
+.section {
+  padding: 80px 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.lead {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.cta {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #0077b6;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: #005f86;
+  }
+}

@@ -1,0 +1,109 @@
+.header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:60;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:84px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* small space between logo and text */
+}
+
+.brand img {
+  height: 52px;   /* main logo height */
+  width: auto;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Creative Studio - slightly smaller than logo */
+.title {
+  font-family: "Bodoni Moda", "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 28px;   /* smaller than logo */
+  color: #000;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+
+/* navigation */
+.nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+.nav a{
+  padding:8px 12px;
+  border-radius:8px;
+  color:var(--muted);
+  font-weight:600;
+}
+.nav a:hover{ color:var(--text); }
+.active{ color:var(--text); }
+
+.cta{
+  background: var(--accent-gradient);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:12px;
+  font-weight:700;
+  box-shadow: var(--shadow);
+}
+
+/* mobile */
+.burger{
+  display:none;
+  width:44px;
+  height:44px;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:transparent;
+}
+.burger span{
+  display:block;
+  height:2px;
+  width:22px;
+  background:var(--text);
+  margin:4px 0;
+  border-radius:2px;
+}
+
+@media (max-width:900px){
+  .nav{
+    position:fixed;
+    top:84px;
+    right:-100%;
+    width:260px;
+    height:calc(100vh - 84px);
+    background:linear-gradient(180deg, rgba(255,255,255,0.96), #fff);
+    box-shadow: -20px 30px 60px rgba(15,23,42,0.06);
+    flex-direction:column;
+    padding:28px;
+    gap:12px;
+    transition: right .32s ease;
+  }
+  .nav.open{ right:0; }
+  .burger{ display:flex; }
+  .row{ height:70px; }
+
+  /* scale brand down a little on small screens */
+  .brand img{ height:40px; }
+  .title{ font-size:16px; font-weight:700; }
+}
